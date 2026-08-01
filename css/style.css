@@ -1,0 +1,240 @@
+:root{
+  --ink:       #241a12;
+  --ink-soft:  #4a3a2c;
+  --linen:     #f4eede;
+  --linen-2:   #ece2c9;
+  --dark:      #17110b;
+  --dark-2:    #241a10;
+  --gold:      #c97b12;
+  --gold-2:    #f7941d;
+  --magenta:   #cf118c;
+  --violet:    #9b258f;
+  --azure:     #0066b3;
+  --rule:      rgba(36,26,18,0.18);
+  --hairline:  rgba(244,238,222,0.35);
+
+  --display: 'Big Caslon', 'Trajan Pro', Cambria, Georgia, 'Times New Roman', serif;
+  --body:    'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --utility: 'American Typewriter', 'Courier New', Courier, monospace;
+
+  color-scheme: light;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  background:var(--linen);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+h1,h2,h3{ margin:0; text-wrap:balance; font-weight:normal; }
+p{ margin:0; }
+a{ color:inherit; }
+
+.eyebrow{
+  font-family:var(--utility);
+  font-size:12px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.eyebrow.on-dark{ color:var(--gold-2); }
+
+/* ---------- sticky mini header ---------- */
+.minihead{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px clamp(20px,5vw,56px);
+  font-family:var(--display);
+  letter-spacing:0.14em;
+  font-size:15px;
+  color:var(--linen);
+  opacity:0; transform:translateY(-100%);
+  transition:opacity .5s ease, transform .5s ease;
+  pointer-events:none;
+}
+.minihead.show{ opacity:1; transform:translateY(0); pointer-events:auto; background:rgba(23,17,11,0.72); backdrop-filter:blur(6px); }
+.minihead nav a{
+  font-family:var(--utility); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+  text-decoration:none; border-bottom:1px solid var(--hairline); padding-bottom:2px;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; height:100svh; min-height:560px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; overflow:hidden; color:var(--linen);
+}
+.hero .bg{
+  position:absolute; inset:-10% 0; width:100%; height:120%;
+  background-size:cover; background-position:center 60%;
+  will-change:transform;
+}
+.hero-bg{ background-image:url("../images/hero-wiese.jpg"); }
+.hero-video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center 60%;
+  opacity:0; transition:opacity 1.6s ease;
+}
+.hero-video.active{ opacity:1; }
+.hero .scrim{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(23,17,11,0.55) 0%, rgba(23,17,11,0.28) 38%, rgba(23,17,11,0.58) 78%, rgba(23,17,11,0.86) 100%);
+}
+.hero-content{ position:relative; z-index:2; padding:0 20px; }
+.hero .eyebrow{ margin-bottom:22px; }
+.wordmark-logo{ margin:0; line-height:0; }
+.wordmark-logo img{
+  width:clamp(260px, 46vw, 620px);
+  height:auto;
+  filter:drop-shadow(0 2px 30px rgba(0,0,0,0.35));
+}
+.hero-sub{
+  font-family:var(--utility); font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase;
+  margin-top:10px; color:rgba(244,238,222,0.75);
+}
+.scrollcue{
+  position:absolute; left:50%; bottom:30px; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-family:var(--utility); font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(244,238,222,0.65); z-index:2;
+}
+.scrollcue .line{ width:1px; height:34px; background:rgba(244,238,222,0.5); position:relative; overflow:hidden; }
+.scrollcue .line::after{
+  content:""; position:absolute; left:0; top:-100%; width:100%; height:100%;
+  background:var(--gold-2); animation:drip 2.2s ease-in-out infinite;
+}
+@keyframes drip{ 0%{top:-100%} 60%{top:100%} 100%{top:100%} }
+
+/* ---------- generic section shell ---------- */
+section{ position:relative; }
+.plate{ padding:clamp(64px,10vw,120px) clamp(20px,6vw,56px); max-width:1180px; margin:0 auto; }
+.plate-narrow{ max-width:760px; }
+
+.intro-line{
+  font-family:var(--body); font-style:italic;
+  font-size:clamp(20px,3vw,28px); line-height:1.5;
+  color:var(--ink-soft); text-align:center;
+}
+
+h2.section-title{
+  font-family:var(--display); text-transform:uppercase;
+  font-size:clamp(30px,4.4vw,46px); letter-spacing:0.03em;
+  margin:10px 0 0;
+}
+
+/* ---------- parallax photo plates ---------- */
+.photo-plate{
+  position:relative; min-height:78vh; display:flex; align-items:center;
+  overflow:hidden; color:var(--linen);
+}
+.photo-plate .bg{
+  position:absolute; inset:-15% 0; width:100%; height:130%;
+  background-size:cover; will-change:transform;
+}
+.handwerk-bg .slide{
+  position:absolute; inset:0; background-size:cover; background-position:center 30%;
+  opacity:0; transition:opacity 2s ease;
+}
+.handwerk-bg .slide.active{ opacity:1; }
+.herkunft-bg{ background-image:url("../images/herkunft-oberhaching.jpg"); background-position:center 55%; }
+.photo-plate .scrim{
+  position:absolute; inset:0;
+  background:linear-gradient(100deg, rgba(23,17,11,0.88) 0%, rgba(23,17,11,0.62) 42%, rgba(23,17,11,0.30) 75%);
+}
+.photo-plate.herkunft .scrim{
+  background:linear-gradient(260deg, rgba(23,17,11,0.88) 0%, rgba(23,17,11,0.55) 45%, rgba(23,17,11,0.22) 78%);
+}
+.photo-plate-content{ position:relative; z-index:2; padding:56px clamp(20px,6vw,64px); max-width:560px; }
+.photo-plate.herkunft .photo-plate-content{ margin-left:auto; text-align:right; }
+.photo-plate-content h2{ font-family:var(--display); text-transform:uppercase; font-size:clamp(28px,4vw,42px); margin-top:12px; letter-spacing:0.02em; }
+.photo-plate-content p{ margin-top:20px; font-size:16.5px; line-height:1.75; color:rgba(244,238,222,0.92); }
+
+/* ---------- honigsorten ---------- */
+.sorten-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:56px;
+}
+.sorte-card{
+  position:relative; border-radius:2px; padding:38px 30px 32px;
+  min-height:300px; display:flex; flex-direction:column; justify-content:space-between;
+  color:var(--linen); overflow:hidden;
+  background-size:cover; background-position:center;
+}
+.sorte-card .card-scrim{
+  position:absolute; inset:0; z-index:0;
+  background:linear-gradient(180deg, rgba(23,17,11,0.05) 0%, rgba(23,17,11,0.45) 68%, rgba(23,17,11,0.72) 100%);
+}
+.sorte-card .season{
+  font-family:var(--display); text-transform:uppercase; font-size:28px; letter-spacing:0.03em; position:relative; z-index:1;
+}
+.sorte-card .season-sub{ font-family:var(--utility); font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; opacity:0.85; margin-top:6px; position:relative; z-index:1;}
+.sorte-card blockquote{
+  font-family:var(--body); font-style:italic; font-size:18px; line-height:1.5; margin:0; position:relative; z-index:1;
+}
+.sorte-card.orange{ background-image:url("../images/sorte-fruehjahr-bee.png"); }
+.sorte-card.magenta{ background-image:url("../images/sorte-sommer-bee.png"); }
+
+/* ---------- ueber uns ---------- */
+.split{
+  display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+}
+.split .frame{ position:relative; }
+.split .frame .paar-gallery{
+  display:grid; grid-template-columns:1.4fr 1fr; grid-template-rows:1fr 1fr; gap:10px;
+  height:420px; border-radius:2px; overflow:hidden;
+}
+.paar-gallery > div{ background-size:cover; }
+.paar-gallery .g-main{ grid-row:1 / 3; background-image:url("../images/ueber-uns.jpg"); background-position:center 25%; }
+.paar-gallery .g2{ background-image:url("../images/ueber-uns-2-stiefel.jpg"); background-position:center 20%; }
+.paar-gallery .g3{ background-image:url("../images/ueber-uns-3-martina.jpg"); background-position:center 15%; }
+.paar-caption{
+  margin-top:16px; font-family:var(--utility); font-size:12px; letter-spacing:0.16em;
+  text-transform:uppercase; color:var(--ink-soft);
+}
+.placeholder-copy{
+  font-style:italic; color:var(--ink-soft); border-left:2px solid var(--gold); padding-left:16px; margin-top:22px; font-size:15.5px;
+}
+
+/* ---------- kontakt ---------- */
+.kontakt{ background:var(--dark); color:var(--linen); }
+.kontakt .plate{ text-align:center; }
+.kontakt .section-title{ color:var(--linen); }
+.kontakt-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:52px; text-align:left;
+}
+.kontakt-grid .col .eyebrow{ color:var(--gold-2); }
+.kontakt-grid .col p{ margin-top:10px; color:rgba(244,238,222,0.85); font-size:15px; }
+.kontakt-grid .col .ph{ font-style:italic; color:rgba(244,238,222,0.55); }
+
+footer{
+  background:var(--dark); color:rgba(244,238,222,0.6); text-align:center;
+  padding:30px 20px 42px; font-family:var(--utility); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  border-top:1px solid var(--hairline);
+}
+footer .fbee{ width:26px; height:26px; margin:0 auto 12px; opacity:0.7; }
+
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+hr.rule{ border:none; border-top:1px solid var(--rule); margin:56px 0; }
+
+@media (max-width:860px){
+  .sorten-grid{ grid-template-columns:1fr; }
+  .split{ grid-template-columns:1fr; }
+  .split .frame .paar-gallery{ height:320px; }
+  .kontakt-grid{ grid-template-columns:1fr; text-align:center; }
+  .photo-plate.herkunft .photo-plate-content{ margin-left:0; text-align:left; }
+  .photo-plate-content{ max-width:100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{ transition:none; opacity:1; transform:none; }
+  .scrollcue .line::after{ animation:none; }
+  .handwerk-bg .slide{ transition:none; }
+}
