@@ -32,6 +32,10 @@
   <div class="hero-content">
     <h1 class="wordmark-logo"><img src="images/logo-bienengold.png" alt="BienenGold – von fleissigen Bienen – Bayerischer Honig aus Oberhaching"></h1>
   </div>
+  <div class="hero-quotes" id="heroQuotes">
+    <img class="slide active" src="images/zitat-01.png" alt="„Ohne Gold ist selbst das Licht finster.“">
+    <img class="slide" src="images/zitat-02.png" alt="„Wo Gold vorregnet, da regnet es Laster nach.“">
+  </div>
   <div class="scrollcue"><span>entdecken</span><span class="line"></span></div>
 </section>
 
@@ -44,7 +48,7 @@
 
 <!-- ================= HANDWERK (parallax) ================= -->
 <section class="photo-plate handwerk" id="handwerk">
-  <div class="bg handwerk-bg" id="handwerkBg">
+  <div class="bg handwerk-bg bg-slideshow" id="handwerkBg">
     <div class="slide active" style="background-image:url('images/handwerk-rahmen.jpg')"></div>
     <div class="slide" style="background-image:url('images/handwerk-2-rahmen-dunkel.jpg')"></div>
     <div class="slide" style="background-image:url('images/handwerk-3-handschuh.jpg')"></div>
@@ -67,19 +71,19 @@
     <div class="sorten-grid">
       <div class="sorte-card orange">
         <div class="card-scrim"></div>
-        <div>
+        <img class="jar" src="images/sorte-fruehjahr-jar.png" alt="BienenGold Frühjahr im Glas">
+        <div class="card-text">
           <div class="season">Frühjahr</div>
           <div class="season-sub">Bayerischer Honig aus Oberhaching</div>
         </div>
-        <blockquote>„Ohne Gold ist selbst das Licht finster.“</blockquote>
       </div>
       <div class="sorte-card magenta">
         <div class="card-scrim"></div>
-        <div>
+        <img class="jar" src="images/sorte-sommer-jar.png" alt="BienenGold Sommer im Glas">
+        <div class="card-text">
           <div class="season">Sommer</div>
           <div class="season-sub">Bayerischer Honig aus Oberhaching</div>
         </div>
-        <blockquote>„Wo Gold vorregnet, da regnet es Laster nach.“</blockquote>
       </div>
     </div>
   </div>
@@ -109,7 +113,11 @@
 
 <!-- ================= HERKUNFT (parallax) ================= -->
 <section class="photo-plate herkunft" id="herkunft">
-  <div class="bg herkunft-bg"></div>
+  <div class="bg herkunft-bg bg-slideshow" id="herkunftBg">
+    <div class="slide active" style="background-image:url('images/herkunft-packshot.jpg')"></div>
+    <div class="slide" style="background-image:url('images/herkunft-wiese-1.jpg')"></div>
+    <div class="slide" style="background-image:url('images/herkunft-wiese-2.jpg')"></div>
+  </div>
   <div class="scrim"></div>
   <div class="photo-plate-content reveal">
     <div class="eyebrow on-dark">Herkunft</div>

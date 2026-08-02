@@ -47,6 +47,8 @@
     }, intervalMs);
   }
   initSlideshow(document.getElementById('handwerkBg'), 5000);
+  initSlideshow(document.getElementById('herkunftBg'), 5000);
+  initSlideshow(document.getElementById('heroQuotes'), 4500);
 
   function initHeroVideoCrossfade(){
     var vids = [document.getElementById('heroVid1'), document.getElementById('heroVid3'), document.getElementById('heroVid2')];

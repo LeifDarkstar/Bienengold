@@ -99,6 +99,17 @@ a{ color:inherit; }
   font-family:var(--utility); font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase;
   margin-top:10px; color:rgba(244,238,222,0.75);
 }
+.hero-quotes{
+  position:absolute; z-index:2;
+  left:clamp(20px,8vw,90px); bottom:clamp(90px,20vh,190px);
+  width:clamp(140px,16vw,220px); aspect-ratio:1;
+}
+.hero-quotes .slide{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; transition:opacity 1.6s ease;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,0.35));
+}
+.hero-quotes .slide.active{ opacity:1; }
 .scrollcue{
   position:absolute; left:50%; bottom:30px; transform:translateX(-50%);
   display:flex; flex-direction:column; align-items:center; gap:8px;
@@ -138,12 +149,12 @@ h2.section-title{
   position:absolute; inset:-15% 0; width:100%; height:130%;
   background-size:cover; will-change:transform;
 }
-.handwerk-bg .slide{
-  position:absolute; inset:0; background-size:cover; background-position:center 30%;
+.bg-slideshow .slide{
+  position:absolute; inset:0; background-size:cover; background-position:center;
   opacity:0; transition:opacity 2s ease;
 }
-.handwerk-bg .slide.active{ opacity:1; }
-.herkunft-bg{ background-image:url("../images/herkunft-oberhaching.jpg"); background-position:center 55%; }
+.bg-slideshow .slide.active{ opacity:1; }
+.handwerk-bg .slide{ background-position:center 30%; }
 .photo-plate .scrim{
   position:absolute; inset:0;
   background:linear-gradient(100deg, rgba(23,17,11,0.88) 0%, rgba(23,17,11,0.62) 42%, rgba(23,17,11,0.30) 75%);
@@ -158,25 +169,28 @@ h2.section-title{
 
 /* ---------- honigsorten ---------- */
 .sorten-grid{
-  display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:56px;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:96px;
 }
 .sorte-card{
   position:relative; border-radius:2px; padding:38px 30px 32px;
-  min-height:300px; display:flex; flex-direction:column; justify-content:space-between;
-  color:var(--linen); overflow:hidden;
+  min-height:300px; display:flex; flex-direction:column; justify-content:flex-start;
+  color:var(--linen);
   background-size:cover; background-position:center;
 }
 .sorte-card .card-scrim{
-  position:absolute; inset:0; z-index:0;
+  position:absolute; inset:0; z-index:0; border-radius:2px;
   background:linear-gradient(180deg, rgba(23,17,11,0.05) 0%, rgba(23,17,11,0.45) 68%, rgba(23,17,11,0.72) 100%);
 }
+.sorte-card .jar{
+  position:absolute; right:16px; bottom:-4%; height:122%; width:auto; max-width:none;
+  z-index:1; filter:drop-shadow(0 16px 24px rgba(0,0,0,0.35));
+  pointer-events:none;
+}
+.sorte-card .card-text{ position:relative; z-index:2; max-width:50%; }
 .sorte-card .season{
-  font-family:var(--display); text-transform:uppercase; font-size:28px; letter-spacing:0.03em; position:relative; z-index:1;
+  font-family:var(--display); text-transform:uppercase; font-size:28px; letter-spacing:0.03em;
 }
-.sorte-card .season-sub{ font-family:var(--utility); font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; opacity:0.85; margin-top:6px; position:relative; z-index:1;}
-.sorte-card blockquote{
-  font-family:var(--body); font-style:italic; font-size:18px; line-height:1.5; margin:0; position:relative; z-index:1;
-}
+.sorte-card .season-sub{ font-family:var(--utility); font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; opacity:0.85; margin-top:6px; }
 .sorte-card.orange{ background-image:url("../images/sorte-fruehjahr-bee.png"); }
 .sorte-card.magenta{ background-image:url("../images/sorte-sommer-bee.png"); }
 
@@ -236,5 +250,6 @@ hr.rule{ border:none; border-top:1px solid var(--rule); margin:56px 0; }
 @media (prefers-reduced-motion: reduce){
   .reveal{ transition:none; opacity:1; transform:none; }
   .scrollcue .line::after{ animation:none; }
-  .handwerk-bg .slide{ transition:none; }
+  .bg-slideshow .slide{ transition:none; }
+  .hero-quotes .slide{ transition:none; }
 }
